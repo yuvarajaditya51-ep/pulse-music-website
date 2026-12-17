@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulse | Music That Moves You</title>
+
+    <style>
+        /* ===== COLOR PALETTE ===== */
+        :root {
+            --background: #0f0c29;
+            --card-background: #1c1840;
+            --primary: #8e2de2;
+            --highlight: #ff4b8b;
+            --text: #ffffff;
+            --secondary-text: #b8b5d6;
+        }
+
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ===== 1. NAVBAR ===== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+        }
+
+        .logo {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: var(--secondary-text);
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--highlight);
+        }
+
+        /* ===== 2. HERO SECTION ===== */
+        .hero {
+            min-height: 590px;
+            padding: 70px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 15px;
+            margin-bottom: 22px;
+            border: 1px solid var(--primary);
+            border-radius: 30px;
+            color: var(--secondary-text);
+            font-size: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 60px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: var(--highlight);
+        }
+
+        .hero-desc {
+            max-width: 480px;
+            margin-bottom: 30px;
+            color: var(--secondary-text);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 27px;
+            border-radius: 30px;
+            background: linear-gradient(
+                100deg,
+                var(--primary),
+                var(--highlight)
+            );
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 25px var(--primary);
+        }
+
+        .hero-image {
+            width: 220px;
+            height: 220px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--highlight)
+            );
+            font-size: 90px;
+            box-shadow: 0 0 55px var(--primary);
+            animation: float 3s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* ===== 3. FEATURES ===== */
+        .section {
+            padding: 75px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 34px;
+            margin-bottom: 45px;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 65px;
+            height: 4px;
+            margin: 13px auto;
+            border-radius: 5px;
+            background: linear-gradient(
+                90deg,
+                var(--primary),
+                var(--highlight)
+            );
+        }
+
+        .features {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            padding: 35px 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 18px;
+            background: var(--card-background);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-9px);
+            border-color: var(--primary);
+        }
+
+        .card-icon {
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--secondary-text);
+            font-size: 14px;
+        }
+
+        /* ===== 4. PRICING ===== */
+        .plan {
+            padding: 35px 28px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 18px;
+            background: var(--card-background);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .plan:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+        }
+
+        .featured-plan {
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 30px rgba(142,45,226,0.2);
+        }
+
+        .plan h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            color: var(--highlight);
+            font-size: 38px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .price span {
+            color: var(--secondary-text);
+            font-size: 14px;
+            font-weight: normal;
+        }
+
+        .plan ul {
+            list-style: none;
+            min-height: 120px;
+            margin-bottom: 25px;
+        }
+
+        .plan li {
+            color: var(--secondary-text);
+            margin: 12px 0;
+            font-size: 14px;
+        }
+
+        .plan li::before {
+            content: "✓ ";
+            color: var(--highlight);
+            font-weight: bold;
+        }
+
+        /* ===== 5. FOOTER ===== */
+        .footer {
+            padding: 25px 8%;
+            border-top: 1px solid rgba(255,255,255,0.12);
+            text-align: center;
+            color: var(--secondary-text);
+            font-size: 14px;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 800px) {
+            .hero {
+                min-height: auto;
+            }
+
+            .hero-image {
+                width: 170px;
+                height: 170px;
+                font-size: 70px;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 20px 6%;
+                flex-wrap: wrap;
+                gap: 18px;
+            }
+
+            .nav-links {
+                gap: 18px;
+            }
+
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 55px 7%;
+            }
+
+            .hero-image {
+                align-self: center;
+            }
+
+            .section {
+                padding: 60px 7%;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. NAVBAR -->
+    <header class="navbar">
+        <a href="#home" class="logo">Pulse</a>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">About</a>
+            <a href="#pricing">Contact</a>
+        </nav>
+    </header>
+
+    <!-- 2. HERO -->
+    <section class="hero" id="home">
+
+        <div class="hero-text">
+            <p class="tag">New: Pulse 2.0 is here</p>
+
+            <h1>
+                Music that
+                <span class="highlight">moves</span>
+                with you
+            </h1>
+
+            <p class="hero-desc">
+                Stream millions of songs, build your own playlists
+                and listen offline. Anytime, anywhere.
+            </p>
+
+            <a href="#pricing" class="btn">Get Started</a>
+        </div>
+
+        <div class="hero-image">🎧</div>
+
+    </section>
+
+    <!-- 3. FEATURES -->
+    <section class="features section" id="features">
+
+        <h2 class="section-title">Why Pulse?</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="card-icon">📥</div>
+                <h3>Offline Mode</h3>
+                <p>
+                    Download your songs and listen
+                    without internet.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🎧</div>
+                <h3>HD Audio</h3>
+                <p>
+                    Crystal clear sound that makes
+                    every beat hit harder.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">✨</div>
+                <h3>Smart Playlists</h3>
+                <p>
+                    Playlists that learn your mood
+                    and taste.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. PRICING -->
+    <section class="pricing section" id="pricing">
+
+        <h2 class="section-title">Simple Pricing</h2>
+
+        <div class="cards">
+
+            <div class="plan">
+                <h3>Free</h3>
+
+                <p class="price">
+                    ₹0<span>/month</span>
+                </p>
+
+                <ul>
+                    <li>Ads between songs</li>
+                    <li>Standard audio</li>
+                    <li>Online only</li>
+                </ul>
+
+                <a href="#" class="btn">Start Free</a>
+            </div>
+
+            <div class="plan featured-plan">
+                <h3>Pro</h3>
+
+                <p class="price">
+                    ₹99<span>/month</span>
+                </p>
+
+                <ul>
+                    <li>No ads</li>
+                    <li>HD audio</li>
+                    <li>Offline downloads</li>
+                </ul>
+
+                <a href="#" class="btn">Go Pro</a>
+            </div>
+
+            <div class="plan">
+                <h3>Family</h3>
+
+                <p class="price">
+                    ₹179<span>/month</span>
+                </p>
+
+                <ul>
+                    <li>Up to 6 accounts</li>
+                    <li>HD audio</li>
+                    <li>Offline downloads</li>
+                </ul>
+
+                <a href="#" class="btn">Choose Family</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5. FOOTER -->
+    <footer class="footer">
+        <p>© 2026 Pulse Music. Made with ♥ by students.</p>
+    </footer>
+
+</body>
+</html>
